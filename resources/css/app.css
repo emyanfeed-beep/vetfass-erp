@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+    .btn-brand {
+        @apply inline-flex items-center justify-center px-6 py-3 bg-brand-500 text-white font-semibold rounded-lg hover:bg-brand-600 transition-all duration-300 shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.98];
+    }
+
+    .btn-brand-outline {
+        @apply inline-flex items-center justify-center px-6 py-3 border-2 border-brand-500 text-brand-500 font-semibold rounded-lg hover:bg-brand-500 hover:text-white transition-all duration-300 hover:shadow-lg hover:scale-[1.02] active:scale-[0.98];
+    }
+
+    .card-hover {
+        @apply transition-all duration-300 ease-out hover:shadow-2xl hover:-translate-y-2 hover:border-brand-200;
+    }
+
+    .img-zoom {
+        @apply overflow-hidden rounded-2xl;
+    }
+
+    .img-zoom img {
+        @apply transition-transform duration-700 ease-out;
+    }
+
+    .img-zoom:hover img {
+        @apply scale-110;
+    }
+
+    .section-padding {
+        @apply py-16 lg:py-24;
+    }
+
+    .section-title {
+        @apply text-3xl lg:text-4xl font-bold text-navy-900;
+    }
+
+    .section-subtitle {
+        @apply text-brand-500 font-semibold text-sm uppercase tracking-wider;
+    }
+
+    .input-field {
+        @apply block w-full px-4 py-3 border border-gray-300 rounded-lg text-sm placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all duration-300;
+    }
+
+    .fade-in-up {
+        @apply animate-slide-up;
+    }
+}
+
+/* ─── Scroll Reveal Animations ─── */
+@layer utilities {
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .reveal-left {
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-left.visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .reveal-right {
+        opacity: 0;
+        transform: translateX(30px);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-right.visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .reveal-scale {
+        opacity: 0;
+        transform: scale(0.9);
+        transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-scale.visible {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    /* Stagger children */
+    .stagger-children > * {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .stagger-children.visible > *:nth-child(1) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(2) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(3) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(4) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(5) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+    .stagger-children.visible > *:nth-child(6) { transition-delay: 0.6s; opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Button Press Effect ─── */
+@layer utilities {
+    .press-effect {
+        @apply active:scale-95 transition-transform duration-150;
+    }
+}
